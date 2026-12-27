@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">Finance<span>Pro</span></div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+                <a href="#add-transaction" class="nav-link">＋ Shto transaksion</a>
+                <a href="#analytics" class="nav-link">◷ Raportet</a>
+                <a href="#transactions" class="nav-link">↗ Transaksionet</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="profile">
+                    <div class="avatar" id="userAvatar">U</div>
+
+                    <div>
+                        <strong id="loggedUsername">My Account</strong>
+                        <small>Personal Finance</small>
+                    </div>
+                </div>
+
+                <button type="button" id="logoutButton" class="logout-btn">
+                    ↪ Dil nga llogaria
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Hap menynë" aria-expanded="false">
+                    ☰
+                </button>
+
+                <div class="header-title">
+                    <h1>Dashboard</h1>
+                    <p>Mirë se erdhe në sistemin tënd financiar!</p>
+                </div>
+
+                <div class="header-right">
+                    <span class="status-dot"></span>
+                    FinancePro
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard">
+
+                <div class="section-heading">
+                    <h2>Përmbledhja financiare</h2>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="summary">
+
+                    <div class="card income-card">
+                        <div class="card-icon">↗</div>
+                        <p>Të hyrat totale</p>
+                        <h2 id="totalIncome">0.00 €</h2>
+                        <small>Të gjitha të ardhurat</small>
+                    </div>
+
+                    <div class="card expense-card">
+                        <div class="card-icon">↘</div>
+                        <p>Shpenzimet totale</p>
+                        <h2 id="totalExpense">0.00 €</h2>
+                        <small>Të gjitha shpenzimet</small>
+                    </div>
+
+                    <div class="card balance-card">
+                        <div class="card-icon">€</div>
+                        <p>Bilanci aktual</p>
+                        <h2 id="totalBalance">0.00 €</h2>
+                        <small>Profit ose humbje</small>
+                    </div>
+
+                </div>
+
+                <!-- CIRCLES -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Analiza financiare</h2>
+                            <p>Statistikat e financave të tua</p>
+                        </div>
+                    </div>
+
+                    <div class="circle-container">
+
+                        <div class="circle-box">
+                            <div class="circle income-circle" id="incomeCircle">
+                                <div class="circle-inner">
+                                    <strong id="incomePercent">0%</strong>
+                                </div>
+                            </div>
+                            <h3>Të hyrat</h3>
+                            <p id="incomeCircleValue">0.00 €</p>
+                        </div>
+
+                        <div class="circle-box">
+                            <div class="circle expense-circle" id="expenseCircle">
+                                <div class="circle-inner">
+                                    <strong id="expensePercent">0%</strong>
+                                </div>
+                            </div>
+                            <h3>Shpenzimet</h3>
+                            <p id="expenseCircleValue">0.00 €</p>
+                        </div>
+
+                        <div class="circle-box">
+                            <div class="circle profit-circle" id="profitCircle">
+                                <div class="circle-inner">
+                                    <strong id="profitPercent">0%</strong>
+                                </div>
+                            </div>
+                            <h3>Profiti</h3>
+                            <p id="profitCircleValue">0.00 €</p>
+                        </div>
+
+                    </div>
+
+                    <p class="chart-note">
+                        Përqindjet llogariten automatikisht nga transaksionet.
+                    </p>
+
+                </div>
+
+                <!-- CHART -->
+                <div class="panel" id="analytics">
+
+                    <div class="panel-heading chart-heading">
+                        <div>
+                            <h2>Financial Overview</h2>
+                            <p>Krahasimi i të hyrave dhe shpenzimeve</p>
+                        </div>
+
+                        <select id="chartRange">
+                            <option value="7">7 ditët e fundit</option>
+                            <option value="30">30 ditët e fundit</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-income"></i> Të hyrat</span>
+                        <span><i class="legend-expense"></i> Shpenzimet</span>
+                    </div>
+
+                    <div class="chart" id="financialChart"></div>
+
+                </div>
+
+            </section>
+
+            <!-- ADD TRANSACTION -->
+            <section class="panel transaction-panel" id="add-transaction">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Shto transaksion</h2>
+                        <p>Regjistro të hyrat ose shpenzimet</p>
+                    </div>
+                </div>
+
+                <form id="transactionForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="transactionType">Lloji</label>
+                            <select id="transactionType" required>
+                                <option value="income">E hyrë</option>
+                                <option value="expense">Shpenzim</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionDescription">Përshkrimi</label>
+                            <input type="text" id="transactionDescription" placeholder="P.sh. Paga, ushqimi..."
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionAmount">Shuma (€)</label>
+                            <input type="number" id="transactionAmount" placeholder="0.00" min="0.01" step="0.01"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionDate">Data</label>
+                            <input type="date" id="transactionDate" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        + Shto transaksion
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section class="panel" id="transactions">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Transaksionet</h2>
+                        <p>Historia e të hyrave dhe shpenzimeve</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Përshkrimi</th>
+                                <th>Lloji</th>
+                                <th>Data</th>
+                                <th>Shuma</th>
+                                <th>Veprimi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Nuk ka ende transaksione.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>Personal Finance Dashboard © 2026</footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
